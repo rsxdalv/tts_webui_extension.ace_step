@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "id": "ace-step",
+  "title": "ACE-Step",
+  "state": {
+    "seed": 0,
+    "use_random_seed": true,
+    "audio_duration": -1,
+    "tags": "funk, pop, soul, rock, melodic, guitar, drums, bass, keyboard, percussion, 105 BPM, energetic, upbeat, groovy, vibrant, dynamic",
+    "lyrics": "[verse]\nNeon lights they flicker bright\nCity hums in dead of night\nRhythms pulse through concrete veins\nLost in echoes of refrains\n\n[verse]\nBassline groovin' in my chest\nHeartbeats match the city's zest\nElectric whispers fill the air\nSynthesized dreams everywhere\n\n[chorus]\nTurn it up and let it flow\nFeel the fire let it grow\nIn this rhythm we belong\nHear the night sing out our song\n\n[verse]\nGuitar strings they start to weep\nWake the soul from silent sleep\nEvery note a story told\nIn this night we’re bold and gold\n\n[bridge]\nVoices blend in harmony\nLost in pure cacophony\nTimeless echoes timeless cries\nSoulful shouts beneath the skies\n\n[verse]\nKeyboard dances on the keys\nMelodies on evening breeze\nCatch the tune and hold it tight\nIn this moment we take flight\n",
+    "infer_steps": 27,
+    "guidance_scale": 15,
+    "scheduler_type": "euler",
+    "cfg_type": "apg",
+    "granularity_scale": 10,
+    "guidance_interval": 0.5,
+    "guidance_interval_decay": 0,
+    "min_guidance_scale": 3,
+    "use_erg_for_tag": true,
+    "use_erg_for_lyric": true,
+    "use_erg_for_diffusion": true,
+    "oss_steps": "",
+    "guidance_scale_text": 0,
+    "guidance_scale_lyric": 0,
+    "manual_seeds": "",
+    "audio2audio_enable": false,
+    "ref_audio_strength": 0.5,
+    "ref_audio_input": null
+  },
+  "history": "ace-step",
+  "data": {},
+  "calls": {
+    "ext": [
+      "generate"
+    ],
+    "host": [
+      "state.reset"
+    ],
+    "logic": []
+  },
+  "root": {
+    "type": "div",
+    "children": [
+      {
+        "type": "div",
+        "props": {
+          "className": "grid w-full grid-cols-1 gap-4 p-4"
+        },
+        "children": [
+          {
+            "type": "div",
+            "props": {
+              "className": "grid grid-cols-1 gap-4 md:grid-cols-2"
+            },
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex flex-col gap-4"
+                },
+                "children": [
+                  {
+                    "type": "Card",
+                    "props": {
+                      "title": "Tags",
+                      "description": "Support tags, descriptions, and scene. Use commas to separate different tags. Tags and lyrics examples are from the AI music generation community."
+                    },
+                    "children": [
+                      {
+                        "type": "TextArea",
+                        "props": {
+                          "bind": "tags",
+                          "rows": 3,
+                          "placeholder": "funk, pop, soul, rock, melodic, guitar, drums, bass, keyboard, percussion, 105 BPM, energetic, upbeat, groovy, vibrant, dynamic"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Card",
+                    "props": {
+                      "title": "Lyrics",
+                      "description": "Support lyric structure tags like [verse], [chorus], and [bridge] to separate different parts of the lyrics. Use [instrumental] or [inst] to generate instrumental music. Not support genre structure tag in lyrics."
+                    },
+                    "children": [
+                      {
+                        "type": "TextArea",
+                        "props": {
+                          "bind": "lyrics",
+                          "rows": 32,
+                          "placeholder": "[verse]\nNeon lights they flicker bright\nCity hums in dead of night\n\n[chorus]\nTurn it up and let it flow\nFeel the fire let it grow"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex flex-col gap-4"
+                },
+                "children": [
+                  {
+                    "type": "Card",
+                    "props": {
+                      "title": "Audio Duration",
+                      "description": "-1 means random duration (30 ~ 240)."
+                    },
+                    "children": [
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "audio_duration",
+                          "min": -1,
+                          "max": 240,
+                          "step": 1,
+                          "decimals": 0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Card",
+                    "props": {
+                      "title": "Audio-to-Audio",
+                      "description": "Use a reference audio to guide the generation."
+                    },
+                    "children": [
+                      {
+                        "type": "Toggle",
+                        "props": {
+                          "bind": "audio2audio_enable",
+                          "label": "Enable Audio-to-Audio",
+                          "info": "When enabled, the model will use the reference audio to guide generation."
+                        }
+                      },
+                      {
+                        "type": "Show",
+                        "props": {
+                          "when": "audio2audio_enable"
+                        },
+                        "children": [
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "ref_audio_strength",
+                              "label": "Reference Audio Strength",
+                              "min": 0,
+                              "max": 1,
+                              "step": 0.01,
+                              "decimals": 2
+                            }
+                          },
+                          {
+                            "type": "FileInput",
+                            "props": {
+                              "bind": "ref_audio_input",
+                              "label": "Reference Audio"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "onClick": {
+                        "call": "host:state.reset"
+                      }
+                    },
+                    "children": [
+                      "Reset Parameters"
+                    ]
+                  },
+                  {
+                    "type": "Accordion",
+                    "props": {
+                      "title": "Basic Settings",
+                      "open": true
+                    },
+                    "children": [
+                      {
+                        "type": "div",
+                        "props": {
+                          "className": "cell grid grid-cols-4 items-end gap-2"
+                        },
+                        "children": [
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "infer_steps",
+                              "label": "Infer Steps",
+                              "min": 1,
+                              "max": 1000,
+                              "step": 1,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "guidance_scale",
+                              "label": "Guidance Scale",
+                              "min": 0,
+                              "max": 200,
+                              "step": 0.1,
+                              "decimals": 1,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "guidance_scale_text",
+                              "label": "Guidance Scale Text",
+                              "min": 0,
+                              "max": 10,
+                              "step": 0.1,
+                              "decimals": 1,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "guidance_scale_lyric",
+                              "label": "Guidance Scale Lyric",
+                              "min": 0,
+                              "max": 10,
+                              "step": 0.1,
+                              "decimals": 1,
+                              "orientation": "vertical"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "p",
+                        "props": {
+                          "className": "text-sm text-muted-foreground"
+                        },
+                        "children": [
+                          "Guidance Scale: when guidance_scale_lyric > 1 and guidance_scale_text > 1, the guidance scale will not be applied."
+                        ]
+                      },
+                      {
+                        "type": "p",
+                        "props": {
+                          "className": "text-sm text-muted-foreground"
+                        },
+                        "children": [
+                          "Guidance Scale Text: guidance scale for the text condition. It can only apply to cfg. Set guidance_scale_text=5.0, guidance_scale_lyric=1.5 for start."
+                        ]
+                      },
+                      {
+                        "type": "TextInput",
+                        "props": {
+                          "bind": "manual_seeds",
+                          "label": "Manual Seeds (default None)",
+                          "placeholder": "1,2,3,4"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Accordion",
+                    "props": {
+                      "title": "Advanced Settings"
+                    },
+                    "children": [
+                      {
+                        "type": "Radio",
+                        "props": {
+                          "bind": "scheduler_type",
+                          "label": "Scheduler Type",
+                          "info": "Scheduler type for the generation. euler is recommended. heun will take more time.",
+                          "options": [
+                            {
+                              "value": "euler",
+                              "label": "Euler"
+                            },
+                            {
+                              "value": "heun",
+                              "label": "Heun"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "Radio",
+                        "props": {
+                          "bind": "cfg_type",
+                          "label": "CFG Type",
+                          "info": "CFG type for the generation. apg is recommended. cfg and cfg_star are almost the same.",
+                          "options": [
+                            {
+                              "value": "cfg",
+                              "label": "CFG"
+                            },
+                            {
+                              "value": "apg",
+                              "label": "APG"
+                            },
+                            {
+                              "value": "cfg_star",
+                              "label": "CFG Star"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "Toggle",
+                        "props": {
+                          "bind": "use_erg_for_tag",
+                          "label": "Use ERG for Tag",
+                          "info": "It will multiply a temperature to the attention to make a weaker tag condition and make better diversity."
+                        }
+                      },
+                      {
+                        "type": "Toggle",
+                        "props": {
+                          "bind": "use_erg_for_lyric",
+                          "label": "Use ERG for Lyric",
+                          "info": "The same but apply to lyric encoder's attention."
+                        }
+                      },
+                      {
+                        "type": "Toggle",
+                        "props": {
+                          "bind": "use_erg_for_diffusion",
+                          "label": "Use ERG for Diffusion",
+                          "info": "The same but apply to diffusion model's attention."
+                        }
+                      },
+                      {
+                        "type": "div",
+                        "props": {
+                          "className": "cell grid grid-cols-4 items-end gap-2"
+                        },
+                        "children": [
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "granularity_scale",
+                              "label": "Granularity Scale",
+                              "min": -100,
+                              "max": 100,
+                              "step": 0.1,
+                              "decimals": 1,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "guidance_interval",
+                              "label": "Guidance Interval",
+                              "min": 0,
+                              "max": 1,
+                              "step": 0.01,
+                              "decimals": 2,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "guidance_interval_decay",
+                              "label": "Guidance Interval Decay",
+                              "min": 0,
+                              "max": 1,
+                              "step": 0.01,
+                              "decimals": 2,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "min_guidance_scale",
+                              "label": "Min Guidance Scale",
+                              "min": 0,
+                              "max": 200,
+                              "step": 0.1,
+                              "decimals": 1,
+                              "orientation": "vertical"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "p",
+                        "props": {
+                          "className": "text-sm text-muted-foreground"
+                        },
+                        "children": [
+                          "Granularity Scale: higher values can reduce artifacts. Guidance Interval: 0.5 means only apply guidance in the middle steps (0.25 * infer_steps to 0.75 * infer_steps). Guidance Interval Decay: guidance scale will decay from guidance_scale to min_guidance_scale in the interval; 0.0 means no decay. Min Guidance Scale: the end scale of that decay."
+                        ]
+                      },
+                      {
+                        "type": "TextArea",
+                        "props": {
+                          "bind": "oss_steps",
+                          "label": "OSS Steps",
+                          "info": "Optimal Steps for the generation. But not test well.",
+                          "placeholder": "16, 29, 52, 96, 129, 158, 172, 183, 189, 200"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "div",
+            "props": {
+              "className": "flex gap-2"
+            },
+            "children": [
+              {
+                "type": "AudioOutput",
+                "props": {
+                  "label": "ACE-Step Output"
+                }
+              },
+              {
+                "type": "HyperParameters"
+              }
+            ]
+          },
+          {
+            "type": "History",
+            "props": {
+              "filter": [
+                "sendToAceStep"
+              ],
+              "labelKey": "tags"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
